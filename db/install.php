@@ -28,7 +28,7 @@
 function xmldb_format_mimo_install() {
     // The bundled images would break core tests which expect a site without additional files.
     // Tests that need the default tags and profiles initialise them on their own.
-    if (!PHPUNIT_TEST) {
+    if (!defined('PHPUNIT_TEST') || !PHPUNIT_TEST) {
         // Initialize default tags.
         \core\di::get(\format_mimo\tag_manager::class)->initialize_default_tags();
         // Initialize default activity profiles (base_symbols, primary_horst).
