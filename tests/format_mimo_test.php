@@ -223,6 +223,9 @@ final class format_mimo_test extends \advanced_testcase {
     public function test_update_course_format_options_persists(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
+        // The default tags and profiles are not installed in PHPUnit.
+        \core\di::get(\format_mimo\tag_manager::class)->initialize_default_tags();
+        \core\di::get(profile_manager::class)->initialize_default_profiles();
 
         [$course, $format] = $this->create_course_and_format();
 
